@@ -63,7 +63,7 @@ void draw() {
    
    fill(shade1);
    text("Entertainment",200,75);
-   
+
    fill(shade4);
    text("Education",400,75);
    
