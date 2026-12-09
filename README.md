@@ -25,6 +25,5 @@ Rules for the shapes and colours:
 - Orange is for Communication (Whatsapp)
 - Purple is for Banking (Monzo)
 
-Number of rings:
-- The number of rings shows how long I used the app. Quick checks have fewer rings, and long checks have the most rings.
-- Snapchat Shift: Snapchat changes colours between Red (Entertainment) and Orange (communication) depending on how I used it during that specific look.
+Ring Size:
+- The size of each rings shows how long I used the app. Quick checks have smaller rings, and long checks have the larger rings.
