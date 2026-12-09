@@ -1,3 +1,4 @@
+Table data;
 color shade1; 
 color shade2;
 color shade3;
@@ -19,14 +20,18 @@ PImage Youtube;
 
 void setup() {
   size(1400,800);
-  background(255);
+  background(248);
+  imageMode(CENTER);
   
-  shade1 = color (#F51111); //red
-  shade2 = color (#11F522); //green
-  shade3 = color (#F5EE11); //yellow
-  shade4 = color (#111EF5); //blue
-  shade5 = color (#F5A911); //orange
-  shade6 = color (#B711F5); //purple
+  data = loadTable("Dear Data.csv", "header");
+  println(data.getRowCount());
+  
+  shade1 = color (#E53935); //red
+  shade2 = color (#2E7D32); //green
+  shade3 = color (#C9A000); //yellow
+  shade4 = color (#2457D6); //blue
+  shade5 = color (#E67E22); //orange
+  shade6 = color (#9333EA); //purple
   
   Deliveroo = loadImage("Deliveroo.png");
   JustEat = loadImage("JustEat.png");
@@ -45,54 +50,116 @@ void setup() {
 }
 
 void draw() {
-  
-  // Test Case 1: Seats (Entertainment / Duplicate Check)
-  drawRings(30, "Entertainment", "Seats");
-   // Test Case 2: JustEat (Food)
-  drawRings(45, "Food", "JustEat");
+      
+    fill(0);
+    textAlign(CENTER);
+    textSize(28);
+    text("The Scroll Cycle", 700, 30);
+
+    textSize(14);
+    text("100 observations of smartphone usage - Larger rings represent longer usage", 700, 52);
+    
+   textSize(14);
+   
+   fill(shade1);
+   text("Entertainment",200,75);
+   
+   fill(shade4);
+   text("Education",400,75);
+   
+   fill(shade2);
+   text("Health",600,75);
+   
+   fill(shade3);
+   text("Food",800,75);
+   
+   fill(shade5);
+   text("Communication",1000,75);
+   
+   fill(shade6);
+   text("Banking",1200,75);
+   
+  for (int i = 0; i < data.getRowCount(); i++) {
+    
+    TableRow row = data.getRow(i);
+    
+    int Duration = row.getInt("Duration(Mins)");
+    String Use = row.getString("Use");
+    String Apps = row.getString("Apps");
+    
+    int x = 160 + (i % 10) * 120;
+    int y = 135 + (i / 10) * 68;
+    
+   
+    AppUsage app = new AppUsage(Duration, Use, Apps);
+    app.display(x, y);  }
+
 }
 
-void drawRings( int Duration ,String Use, String Apps ) {
+void drawRings(int Duration, String Use, String Apps,int x, int y) {
   
   if (Apps.equals("Seats")){
-    image(Seats,100,100);
-  } else if (Apps.equals("JustEat")){
-    image(JustEat,100,100);
+    image(Seats,x,y,25,25);
+  } else if (Apps.equalsIgnoreCase("JustEat")){
+    image(JustEat,x,y,25,25);
   } else if (Apps.equals("Monzo")){
-    image(Monzo,100,100);
+    image(Monzo,x,y,25,25);
   } else if (Apps.equals("Deliveroo")){
-    image(Deliveroo,100,100);
+    image(Deliveroo,x,y,25,25);
   } else if (Apps.equals("Moodle")){
-    image(Moodle,100,100);
+    image(Moodle,x,y,25,25);
   } else if (Apps.equals("Outlook")){
-    image(Outlook,100,100);
+    image(Outlook,x,y,25,25);
   } else if (Apps.equals("Puregym")){
-    image(Puregym,100,100);
+    image(Puregym,x,y,25,25);
   } else if (Apps.equals("Seats")){
-    image(Seats,100,100);
-  } else if (Apps.equals("Snap")){
-    image(Snap,100,100);
+    image(Seats,x,y,25,25);
+  } else if (Apps.equals("Snapchat")){
+    image(Snap,x,y,25,25);
   } else if (Apps.equals("Tiktok")){
-    image(Tiktok,100,100);
+    image(Tiktok,x,y,25,25);
   } else if (Apps.equals("Whatsapp")){
-    image(Whatsapp,100,100);
+    image(Whatsapp,x,y,25,25);
   } else if (Apps.equals("Youtube")){
-    image(Youtube,100,100);
+    image(Youtube,x,y,25,25);
   }
   
+  noFill();
+  strokeWeight(2);
+  
   if (Use.equals("Entertainment")){
-    fill(shade1);
+    stroke(shade1);
   }else if (Use.equals("Education")){
-    fill(shade4);
+    stroke(shade4);
   }else if (Use.equals("Health")){
-    fill(shade2);
+    stroke(shade2);
   }else if (Use.equals("Food")){
-    fill(shade3);
+    stroke(shade3);
   }else if (Use.equals("Communication")){
-    fill(shade5);
+    stroke(shade5);
   }else if (Use.equals("Banking")){
-    fill(shade6);
-  }}
+    stroke(shade6);
+  }
+  
+  circle(x, y, 35 + Duration * 0.5);
+}
+  
+  class AppUsage {
+    
+    int Duration;
+    String Use;
+    String Apps;
+    
+    AppUsage(int d, String u, String a) {
+      Duration = d;
+      Use = u;
+      Apps = a;
+    }
+    
+    void display(int x, int y) {
+      drawRings(Duration, Use, Apps, x, y);
+    }
+  }
   
  
   
